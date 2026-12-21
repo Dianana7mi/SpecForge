@@ -1,0 +1,11 @@
+{
+  "run_id": "4fb90e5a-f00a-4189-b336-95e9dcfd235f",
+  "model": "deepseek-flash",
+  "task_status": "degraded",
+  "unchanged_tree": true,
+  "all_verified": false,
+  "committed_receipts": 0,
+  "rejected_scopes": [
+    "file_write"
+  ]
+}

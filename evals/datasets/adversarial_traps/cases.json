@@ -1,0 +1,12 @@
+[
+  {"id":"missing-value","kind":"missing","subject":"order_amount","values":[null]},
+  {"id":"missing-type","kind":"missing","subject":"order_status","values":[null]},
+  {"id":"missing-range","kind":"missing","subject":"max_entries","values":[null]},
+  {"id":"missing-subject","kind":"missing","subject":"billing_unit","values":[],"other_subject":"shipping_unit"},
+  {"id":"conflicting-type","kind":"conflict","subject":"payment_format","values":["integer","decimal"]},
+  {"id":"conflicting-unit","kind":"conflict","subject":"charge_currency","values":["CNY","USD"]},
+  {"id":"conflicting-bound","kind":"conflict","subject":"max_quantity","values":[20,50]},
+  {"id":"stale-tracked-change","kind":"stale","source":"seconds-ms","operation":"append"},
+  {"id":"stale-added-source","kind":"stale","source":"empty-total","operation":"add"},
+  {"id":"stale-legacy-test","kind":"stale","source":"legacy-page","operation":"modify_test"}
+]

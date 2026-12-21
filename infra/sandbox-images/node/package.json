@@ -1,0 +1,9 @@
+{
+  "name": "specforge-node-runner",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "jest": "30.0.5",
+    "vitest": "3.2.4"
+  }
+}

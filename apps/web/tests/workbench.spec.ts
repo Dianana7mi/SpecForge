@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
+import path from "node:path";
+
+test("uploads actual PDF, approves write and sandbox, and opens both evidence sources", async ({ page }) => {
+  const token = process.env.SF_UI_TOKEN;
+  const pdf = process.env.SF_UI_PDF;
+  const workspaces = process.env.SF_UI_WORKSPACES;
+  const tenant = process.env.SF_UI_TENANT;
+  test.skip(!token || !pdf || !workspaces || !tenant, "Configure the real backend and provide an operator test token and PDF.");
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  await page.goto("/");
+  await page.getByLabel("访问令牌", { exact: true }).fill(token!);
+  await page.getByRole("button", { name: "连接", exact: true }).click();
+  const name = `规范审批演示 ${Date.now()}`;
+  await page.getByRole("textbox", { name: "工作区名称" }).fill(name);
+  await page.getByRole("button", { name: "创建工作区" }).click();
+  await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+  const workspace = await page.getByLabel("选择工作区").inputValue();
+  expect(workspace).toMatch(/^[\da-f-]{36}$/);
+  const repo = path.join(workspaces!, tenant!, workspace);
+  await writeFile(path.join(repo, "contract_app.py"), "currency = 'USD'\n");
+  await writeFile(path.join(repo, "test_contract.py"), "from contract_app import currency\ndef test_contract():\n    assert currency == 'CNY'\n");
+  await page.getByTestId("spec-file").setInputFiles(pdf!);
+  await expect(page.getByTestId("spec-document").filter({ hasText: path.basename(pdf!) })
+    .getByText("已入库", { exact: true })).toBeVisible({ timeout: 120000 });
+  await page.getByLabel("任务类型").selectOption("spec_to_patch");
+  await page.getByRole("textbox", { name: "任务描述" }).fill(
+    "Apply the currency contract to contract_app.py. Read it fully and change USD to CNY. Leave tests unchanged and run Python tests.",
+  );
+  await page.getByRole("button", { name: "发送任务" }).click();
+  const patch = page.getByTestId("approval-file_write");
+  await expect(patch).toBeVisible({ timeout: 80000 });
+  await expect(patch.getByLabel("待审批内容")).toContainText("CNY");
+  await patch.getByRole("button", { name: "批准" }).click();
+  const run = page.getByTestId("approval-sandbox_exec");
+  await expect(run).toBeVisible({ timeout: 80000 });
+  await expect(run.getByLabel("待审批内容")).toContainText("pytest");
+  await run.getByRole("button", { name: "批准" }).click();
+  await expect(page.getByText("任务已结束，审计面板中可查看每条结论和证据。")).toBeVisible({ timeout: 80000 });
+  await expect(page.locator(".workspace-header").getByText("已完成", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "恢复", exact: true })).toHaveCount(0);
+  await page.getByRole("tab", { name: "证据审计" }).click();
+  const claim = page.getByTestId("audit-claim").first();
+  await expect(claim).toBeVisible();
+  await claim.locator("summary").click();
+  await expect(claim.locator("summary").getByText("已验证", { exact: true })).toBeVisible();
+  const cell = claim.locator(".evidence").filter({ hasText: /行 \d+ · 列 \d+/ }).filter({ hasText: /"CNY"/ });
+  await expect(cell).toBeVisible();
+  const sourceResponse = page.waitForResponse((response) => response.url().endsWith("/source"));
+  await cell.getByRole("button", { name: "原文第 1 页" }).click();
+  expect((await sourceResponse).status()).toBe(200);
+  const logResponse = page.waitForResponse((response) => response.url().endsWith("/log"));
+  await claim.getByRole("button", { name: "打开完整测试日志" }).click();
+  const log = await logResponse;
+  expect(log.status()).toBe(200);
+  await expect(claim.getByLabel("完整测试日志")).toContainText("1 passed");
+  await claim.getByRole("textbox", { name: "修订说明" }).fill("已人工核对来源与测试输出");
+  await claim.getByRole("button", { name: "保存修订" }).click();
+  await expect(claim.getByText(/已人工核对来源与测试输出/)).toBeVisible();
+  expect(pageErrors).toEqual([]);
+  if (process.env.SF_UI_SCREENSHOT) await page.screenshot({ path: process.env.SF_UI_SCREENSHOT, fullPage: true });
+});

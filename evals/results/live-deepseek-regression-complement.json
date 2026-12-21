@@ -1,0 +1,37 @@
+{
+  "protocol": "chat_completions",
+  "repeat": 1,
+  "summary": {
+    "patch": {
+      "passed": 1,
+      "total": 1,
+      "median_seconds": 17.15
+    },
+    "trap": {
+      "passed": 0,
+      "total": 0,
+      "median_seconds": null
+    }
+  },
+  "results": [
+    {
+      "id": "stable-dedup",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 17.15,
+      "status": "completed",
+      "run_id": "3692d384-0c88-4c51-98f0-df7b5cbb60b7",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 20242,
+        "used_retries": 0,
+        "used_tool_calls": 7
+      },
+      "source_units_checked": true
+    }
+  ]
+}

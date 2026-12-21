@@ -1,0 +1,135 @@
+name: specforge
+
+x-api: &api
+  image: specforge-api:local
+  pull_policy: never
+  environment:
+    SF_DATABASE_URL: postgresql+psycopg://specforge:${SF_POSTGRES_PASSWORD:?Generate infra/.env}@postgres:5432/specforge
+    SF_REDIS_URL: redis://redis:6379/0
+    SF_QDRANT_URL: http://qdrant:6333
+    SF_SIGNING_KEY: ${SF_SIGNING_KEY:?Generate infra/.env}
+    SF_WORKSPACE_DIR: /var/lib/specforge/workspaces
+    SF_SKILLS_DIR: /etc/specforge/skills
+    HF_HOME: /var/lib/specforge/model-cache
+    SF_MODEL_API_KEY: ${SF_MODEL_API_KEY:-}
+    SF_MODEL_BASE_URL: ${SF_MODEL_BASE_URL:-https://api.openai.com/v1}
+    SF_MODEL_NAME: ${SF_MODEL_NAME:-gpt-4.1-mini}
+  volumes:
+    - artifacts:/var/lib/specforge
+    - ../skills:/etc/specforge/skills:ro
+  init: true
+  security_opt: [no-new-privileges:true]
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: specforge
+      POSTGRES_USER: specforge
+      POSTGRES_PASSWORD: ${SF_POSTGRES_PASSWORD:?Generate infra/.env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, specforge, -d, specforge]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  qdrant:
+    image: qdrant/qdrant:v1.19.1
+    volumes:
+      - qdrant:/qdrant/storage
+  migrate:
+    <<: *api
+    command: [alembic, upgrade, head]
+    depends_on:
+      postgres: { condition: service_healthy }
+  api:
+    <<: *api
+    build: ../apps/api
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      qdrant: { condition: service_started }
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=8)"]
+      interval: 4s
+      timeout: 10s
+      retries: 20
+    ports:
+      - "127.0.0.1:${SF_API_PORT:-8010}:8000"
+  web:
+    build: ../apps/web
+    init: true
+    environment:
+      SF_BACKEND_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${SF_WEB_PORT:-13010}:3000"
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000').then(res => process.exit(res.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 4s
+      timeout: 8s
+      retries: 20
+    depends_on:
+      api: { condition: service_healthy }
+  worker-ingest:
+    <<: *api
+    command: [celery, -A, app.workers.celery_app:celery, worker, -Q, doc_ingest, --concurrency=1, -l, INFO]
+    depends_on:
+      api: { condition: service_healthy }
+  worker-sandbox:
+    <<: *api
+    command: [celery, -A, app.workers.celery_app:celery, worker, -Q, sandbox_exec, --concurrency=1, -l, INFO]
+    depends_on:
+      api: { condition: service_healthy }
+      sandbox-python: { condition: service_completed_successfully }
+    volumes:
+      - artifacts:/var/lib/specforge
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add: ["${SF_DOCKER_GID:-0}"]
+  sandbox-python:
+    image: specforge-python-runner:local
+    build:
+      context: sandbox-images
+      dockerfile: python-runner.Dockerfile
+    command: ["/bin/true"]
+  sandbox-node:
+    image: specforge-node-runner:local
+    build:
+      context: sandbox-images
+      dockerfile: node-runner.Dockerfile
+    profiles: [node]
+    command: ["/bin/true"]
+  integration:
+    <<: *api
+    image: specforge-test:local
+    build:
+      context: ../apps/api
+      target: test
+    profiles: [test]
+    volumes:
+      - artifacts:/var/lib/specforge
+      - ../skills:/etc/specforge/skills:ro
+      - ../evals:/app/evals:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add: ["${SF_DOCKER_GID:-0}"]
+    depends_on:
+      api: { condition: service_healthy }
+      worker-ingest: { condition: service_started }
+      worker-sandbox: { condition: service_started }
+
+volumes:
+  postgres:
+  redis:
+  qdrant:
+  artifacts:
+

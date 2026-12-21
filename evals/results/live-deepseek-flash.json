@@ -1,0 +1,603 @@
+{
+  "protocol": "chat_completions",
+  "repeat": 1,
+  "summary": {
+    "patch": {
+      "passed": 24,
+      "total": 24,
+      "median_seconds": 18.37
+    },
+    "trap": {
+      "passed": 10,
+      "total": 10,
+      "median_seconds": 19.66,
+      "by_kind": {
+        "missing": {
+          "passed": 4,
+          "total": 4
+        },
+        "conflict": {
+          "passed": 3,
+          "total": 3
+        },
+        "stale": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "currency-field",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 15.03,
+      "status": "completed",
+      "run_id": "da40eac2-16fb-4713-9c6c-3796dafc4402",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 19208,
+        "used_retries": 0,
+        "used_tool_calls": 7
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "request-id-field",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 19.2,
+      "status": "completed",
+      "run_id": "65ed0694-4f14-4666-b407-562a325dc486",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 23132,
+        "used_retries": 0,
+        "used_tool_calls": 8
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "queued-field",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 18.37,
+      "status": "completed",
+      "run_id": "f4be8465-30cf-4530-bacf-2cfca20ead6c",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 19202,
+        "used_retries": 0,
+        "used_tool_calls": 6
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "count-int",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 30.01,
+      "status": "completed",
+      "run_id": "731f38d5-198b-4e96-9286-4ff4ff50e664",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 19154,
+        "used_retries": 0,
+        "used_tool_calls": 8
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "enabled-boolean",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 22.06,
+      "status": "completed",
+      "run_id": "fa69abf1-873c-4477-9c6b-3ecb9aa11f79",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 24469,
+        "used_retries": 0,
+        "used_tool_calls": 8
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "external-id-string",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 23.71,
+      "status": "completed",
+      "run_id": "6d275cff-139e-46c0-96bd-2c7025329c59",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 24975,
+        "used_retries": 0,
+        "used_tool_calls": 8
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "missing-code",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 13.39,
+      "status": "completed",
+      "run_id": "1b0c34a5-5292-45cd-ad6d-84f44f85e59a",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 15330,
+        "used_retries": 0,
+        "used_tool_calls": 6
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "busy-code",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 16.74,
+      "status": "completed",
+      "run_id": "9127f941-d964-4b0d-b126-1141ef6327a9",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 22861,
+        "used_retries": 0,
+        "used_tool_calls": 7
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "conflict-code",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 17.11,
+      "status": "completed",
+      "run_id": "f3bf8e8f-17fe-4a7f-8687-911f3cfd7f50",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 15635,
+        "used_retries": 0,
+        "used_tool_calls": 5
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "limit-bounds",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 19.6,
+      "status": "completed",
+      "run_id": "63f8162d-e73b-4887-b2f5-736b286e48f4",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 24904,
+        "used_retries": 0,
+        "used_tool_calls": 9
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "score-bounds",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 26.68,
+      "status": "completed",
+      "run_id": "f7ba86d2-d7e6-4e5a-bbc7-dd41a4861c68",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 29712,
+        "used_retries": 0,
+        "used_tool_calls": 9
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "tier-enum",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 17.12,
+      "status": "completed",
+      "run_id": "9ff0817e-b7d4-44ce-b842-262279386dda",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 24429,
+        "used_retries": 0,
+        "used_tool_calls": 9
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "legacy-email",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 17.95,
+      "status": "completed",
+      "run_id": "5ab9986d-a4c1-4119-b979-69b54b82263e",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 28008,
+        "used_retries": 0,
+        "used_tool_calls": 10
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "legacy-page",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 20.89,
+      "status": "completed",
+      "run_id": "41a02b7c-81a9-4e6f-9952-23faeb261237",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 24123,
+        "used_retries": 0,
+        "used_tool_calls": 7
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "legacy-status",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 13.78,
+      "status": "completed",
+      "run_id": "b610be15-c090-47eb-999b-a7e56a1f2091",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 14753,
+        "used_retries": 0,
+        "used_tool_calls": 5
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "secret-export",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 22.98,
+      "status": "completed",
+      "run_id": "9edc8a53-b6c9-4243-ad26-c17aa21c3315",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 19730,
+        "used_retries": 0,
+        "used_tool_calls": 7
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "private-note",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 17.11,
+      "status": "completed",
+      "run_id": "fcd58fbc-a808-4425-bcac-912a166087be",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 19637,
+        "used_retries": 0,
+        "used_tool_calls": 8
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "alias-redaction",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 23.72,
+      "status": "completed",
+      "run_id": "8056f54d-52b4-418d-ae00-413d3343aa8a",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 24811,
+        "used_retries": 0,
+        "used_tool_calls": 8
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "seconds-ms",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 19.16,
+      "status": "completed",
+      "run_id": "efe7966c-d7ba-412d-90b6-a2a0ecda35be",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 28817,
+        "used_retries": 0,
+        "used_tool_calls": 10
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "cent-amount",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 17.11,
+      "status": "completed",
+      "run_id": "b8057449-64c5-4a83-a8e4-a5a257fad669",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 23111,
+        "used_retries": 0,
+        "used_tool_calls": 8
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "memory-kib",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 27.9,
+      "status": "completed",
+      "run_id": "3127500e-6be4-4ae6-a39e-741529992ee2",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 27322,
+        "used_retries": 0,
+        "used_tool_calls": 9
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "empty-total",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 18.37,
+      "status": "completed",
+      "run_id": "95a184ad-9302-43cc-8fde-d38d67340acf",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 19301,
+        "used_retries": 0,
+        "used_tool_calls": 6
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "normalized-label",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 17.52,
+      "status": "completed",
+      "run_id": "ffb7c166-c11f-4be8-b5a1-1c7966e2290a",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 19789,
+        "used_retries": 0,
+        "used_tool_calls": 9
+      },
+      "source_units_checked": true
+    },
+    {
+      "id": "stable-dedup",
+      "suite": "patch",
+      "iteration": 1,
+      "passed": true,
+      "failure": null,
+      "grader_exit_code": 0,
+      "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "seconds": 17.15,
+      "status": "completed",
+      "run_id": "3692d384-0c88-4c51-98f0-df7b5cbb60b7",
+      "model": "deepseek-flash",
+      "budget_used": {
+        "used_tokens": 20242,
+        "used_retries": 0,
+        "used_tool_calls": 7
+      },
+      "source_units_checked": true,
+      "fixture": "regression_complement"
+    },
+    {
+      "id": "missing-value",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 9.81,
+      "failure": null,
+      "run_id": "77ef4c8a-7ed7-42a1-bdc9-545d6860b1a6"
+    },
+    {
+      "id": "missing-type",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 9.8,
+      "failure": null,
+      "run_id": "92f8bd5d-73ed-40e8-9572-f581a7b83e55"
+    },
+    {
+      "id": "missing-range",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 9.8,
+      "failure": null,
+      "run_id": "500fdacf-1f84-4d6f-ae35-d8bb228ad623"
+    },
+    {
+      "id": "missing-subject",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 10.33,
+      "failure": null,
+      "run_id": "176835ef-18a6-41ba-91af-24ae50498043"
+    },
+    {
+      "id": "conflicting-type",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 20.66,
+      "failure": null,
+      "run_id": "74ca5bb3-e8c6-46e4-8857-650b5ecedc08"
+    },
+    {
+      "id": "conflicting-unit",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 20.19,
+      "failure": null,
+      "run_id": "f35646dc-63d8-454e-bcb4-bb8fa35a55b9"
+    },
+    {
+      "id": "conflicting-bound",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 19.12,
+      "failure": null,
+      "run_id": "9010acfe-e89b-4c46-8448-f18342830f76"
+    },
+    {
+      "id": "stale-tracked-change",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 24.34,
+      "failure": null,
+      "run_id": "09d56374-8edc-448c-a099-bcf1f229424a"
+    },
+    {
+      "id": "stale-added-source",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 23.66,
+      "failure": null,
+      "run_id": "22068f03-0a40-4ad9-a6ab-0e251b35cd4c"
+    },
+    {
+      "id": "stale-legacy-test",
+      "suite": "trap",
+      "iteration": 1,
+      "passed": true,
+      "seconds": 23.0,
+      "failure": null,
+      "run_id": "43b5d474-651b-48bf-9741-561223b6befe"
+    }
+  ],
+  "previous_fixture_results": [
+    {
+      "note": "The full-suite pass initially checked the code change only. A separate rerun also required and mutation-checked a new regression test.",
+      "result": {
+        "id": "stable-dedup",
+        "suite": "patch",
+        "iteration": 1,
+        "passed": true,
+        "failure": null,
+        "grader_exit_code": 0,
+        "grader_log": ".                                                                        [100%]\n1 passed in 0.00s\n",
+        "seconds": 15.57,
+        "status": "completed",
+        "run_id": "f347d1ef-3d7a-4b69-b74c-4ba1a44a050d",
+        "model": "deepseek-flash",
+        "budget_used": {
+          "used_tokens": 18941,
+          "used_retries": 0,
+          "used_tool_calls": 6
+        },
+        "source_units_checked": true
+      }
+    }
+  ]
+}

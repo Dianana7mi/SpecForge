@@ -1,0 +1,17 @@
+{
+  "evidence_count": 10000,
+  "concurrency": 4,
+  "samples_per_path": 16,
+  "paths": {
+    "cold": {
+      "p50_ms": 2104.74,
+      "p95_ms": 2424.27,
+      "cache_hits": 0
+    },
+    "warm": {
+      "p50_ms": 287.6,
+      "p95_ms": 316.04,
+      "cache_hits": 16
+    }
+  }
+}
